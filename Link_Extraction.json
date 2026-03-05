@@ -1,0 +1,585 @@
+{
+  "name": "ai-job-intelligence-agent",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {
+          "q": "from:jatin.batra@mployee.me"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -256,
+        -1168
+      ],
+      "id": "a609f781-f24b-4181-b090-dfaf438858cf",
+      "name": "Gmail Trigger",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "0S5mBK3aMdzX6pqr",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -656
+      ],
+      "id": "d33ddd3c-258c-4b64-af1d-5e581eed11b3",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "operation": "getAll",
+        "limit": 1,
+        "simple": false,
+        "filters": {
+          "q": "from:jatin.batra@mployee.me"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        -32,
+        -656
+      ],
+      "id": "b40769b7-a0b3-478c-a530-95a12a1ec619",
+      "name": "Get many messages",
+      "webhookId": "de9af0c7-8382-4596-ac57-94bbe7580c6b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "utV3bd9MYGgTSCzI",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Task: You are an expert technical recruiter. Analyze the provided JOB DESCRIPTION against the RESUME provided below.\n\nRules:\n\nOutput strictly valid JSON. No markdown, no \"```json\", no preamble.\n\nCalculate match_percentage based on your expertise in Bioinformatics, ML, and AI.\n\nIf the Job Description is not a job post, set is_job_post to false.\n\nRESUME: PROFILE SUMMARY\nAnalytical and detail-oriented Bioinformatics–Machine Learning Engineer with a strong foundation in data science lifecycle, predictive modeling, and Generative AI. Experienced in designing state-of-the-art AI solutions that extract patterns, forecast trends, and automate knowledge generation. Skilled in Python, TensorFlow, PyTorch, and LangChain, with hands-on expertise in data preprocessing, model optimization, and explainability. Proven ability to translate business and research requirements into AI-driven insights, delivering measurable impact and maintaining high coding standards through Git-based workflows.\n\nSKILLS\n•\tMachine Learning & AI:\nSupervised & Unsupervised Learning, Deep Learning (CNN, LSTM), Generative AI (LangChain, \tOpenAI, Hugging Face), Predictive Modeling, Model Evaluation & Optimization\n•\tProgramming & Frameworks:\nPython, TensorFlow, PyTorch, Scikit-learn, LangChain, Pandas, NumPy, Matplotlib, Streamlit\n•\tData Handling & Cloud:\nMongoDB, SQL, Google Cloud Platform (GCP), Data Preprocessing, Feature Engineering, Model \tDeployment\n•\tAI Methodologies:\nAI Lifecycle Management, Research & Evaluation of Advanced AI Techniques, RAG Pipeline \tDevelopment, Model Explainability, Ethical AI & Data Privacy Compliance\n•\tVersion Control & Collaboration:\nGit, GitHub, Agile Collaboration, Code Review, Documentation\n\nEXPERIENCE\nBioinformatics-Machine Learning Engineer, Iom Bioworks (Feb 2025-Present)\n•\tDesigned and implemented predictive models using Python (pandas, NumPy, scikit-learn), achieving 20% improvement in model accuracy for classification and regression tasks on large biological datasets (>5K samples).\n•\tEngineered automated data preprocessing pipelines for raw sequencing and clinical data, cutting manual effort by 40% and improving pipeline reproducibility.\n•\tDeveloped interactive Streamlit dashboards and matplotlib/seaborn visualizations to communicate actionable insights to R&D and leadership teams, reducing analysis-to-decision time by 30%.\n•\tDeployed ML models with MLOps principles (CI/CD, model versioning, monitoring) ensuring 99% uptime and reproducibility across environments.\n•\tConducted feature engineering and time-series forecasting on microbial and metabolite data to identify trends correlated with product performance.\n•\tCollaborated cross-functionally with domain scientists and engineers to integrate models into the cloud (AWS/GCP) ecosystem for scalable deployment.\n•\tFine-tuned open-source transformer models (BERT, LLaMA) for domain-specific summarization and question-answering tasks, improving context relevance by 25%.\n•\tImplemented retrieval-augmented generation (RAG) pipelines integrating vector databases (FAISS) to enhance document retrieval speed by 2.3×.\nPython and Machine Learning Internship, Sure Trust (Jan 2025-August 2025)\n•\tLearning and applying Python programming fundamentals, including OOP, for data science applications; working with MySQL for data handling and integration.\n•\tGaining hands-on experience in data analysis and visualization using Pandas, NumPy, Matplotlib, and Seaborn, along with performing exploratory data analysis (EDA) using univariate, bivariate, and derived metrics.\n•\tImplementing core machine learning algorithms, including supervised learning (Linear & Logistic Regression, Naive Bayes, SVM, Decision Trees) and unsupervised learning (K-Means, Hierarchical Clustering, PCA).\n•\tExploring advanced regression techniques such as Ridge and Lasso regression, and applying Grid Search for model selection and optimization.\n\nPROJECT\nGenerative Knowledge Extraction using LangChain and OpenAI\n•\tBuilt a retrieval-augmented generation (RAG) pipeline to extract and summarize domain-specific biomedical information with >90% contextual accuracy.\n•\tIntegrated embedding-based semantic search and prompt optimization to improve factual precision by 28%.\n•\tEstablished evaluation metrics (BLEU, ROUGE, factual consistency) for assessing generative model performance in real-time use cases.\nPredictive Modeling for Disease Risk using Microbiome Data\n•\tProcessed and statistically analyzed >10,000 microbial abundance records to identify disease-associated taxa.\n•\tImplemented hyperparameter optimization (GridSearchCV, Bayesian tuning) to improve ROC-AUC from 0.78 → 0.89.\n•\tUsed SHAP for model interpretability, identifying top 10 microbial biomarkers contributing to prediction accuracy.\nFreemium-to-Premium Prediction in SaaS (ML Project)\n•\tDesigned an end-to-end predictive analytics system to forecast user upgrade probability using behavioral and usage data.\n•\tAchieved 84% precision and 0.91 ROC-AUC using XGBoost and Logistic Regression models.\n•\tDeployed results through a Streamlit dashboard with MongoDB backend, enabling business users to track and optimize user retention in real-time.\n\nEDUCATION\n•\tBachelor’s degree in Biotechnology Engineering.\t                                                        (2021-25)\nDayananda Sagar College of Engineering, Bangalore.CGPA:8.53\n•\tP.U.C(12th): Science.\t                                                                                          (2019-21)\nSDVS Sangha’s Arts, Science & Commerce PU College, Sankeshwar. Percentage: 97%(Topper)\n\nACHIVEMENT AND CERTIFICATION\n•\tBuilding LLM Applications with Prompt Engineering, NVIDIA DLI, 2025 \n•\tAWS Certified Cloud Practitioner, 2025\n•\tApplied Data Science Lab, WorldQuant University Programs, 2025.\n•\tData Science Mastery: Journey into Machine Learning, Udemy,2025.\n•\t2nd place for Oral presentation, ICONS -Jain Deemed to be University,2024.\n\n\nJOB DESCRIPTION:{{ $json.job_description_text }}\n\nRequired JSON Structure:\n{\n\"is_job_post\": true,\n\"role\": \"\",\n\"company\": \"\",\n\"match_percentage\": 0,\n\"reasoning\": \"\",\n\"missing_skills\": []\n}",
+        "needsFallback": true,
+        "batching": {
+          "batchSize": 3
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        768,
+        -640
+      ],
+      "id": "15d118a3-b6a8-494f-9e1c-8759145ed9e7",
+      "name": "Basic LLM Chain"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        688,
+        -432
+      ],
+      "id": "8dd72d25-57ec-44e6-b34b-789014968794",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "CapSWZKNmrf2N7US",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "messageId": "={{ $json.id }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        -352
+      ],
+      "id": "1aab9bca-fc64-40cc-a7e1-844e24231123",
+      "name": "Get a message",
+      "webhookId": "48dc949f-cb4a-40ea-b095-46527a6490fa",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "utV3bd9MYGgTSCzI",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=\"Extract every job title and its specific description/snippet from this email. Return them as a JSON list.\" {{ $json.text }}",
+        "batching": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.9,
+      "position": [
+        192,
+        -752
+      ],
+      "id": "282eb34a-dbb5-4dd0-a255-c42a8516118a",
+      "name": "Basic LLM Chain1"
+    },
+    {
+      "parameters": {
+        "model": "llama-3.3-70b-versatile",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        272,
+        -528
+      ],
+      "id": "a7288834-31ed-4808-a5eb-fa0ea15c2112",
+      "name": "Groq Chat Model1",
+      "credentials": {
+        "groqApi": {
+          "id": "CapSWZKNmrf2N7US",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// This pulls the JSON out of the AI's text response\nconst rawText = $input.first().json.text; \nconst jsonMatch = rawText.match(/\\[[\\s\\S]*\\]/); // Finds the [ ] array part\nreturn JSON.parse(jsonMatch[0]);"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        544,
+        -656
+      ],
+      "id": "5d55491d-9f7d-470b-87d1-a582ab08d6dc",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "69eb149a-2eec-4fe2-a51f-0811b787e329",
+              "leftValue": "={{ $json.match_percentage }}",
+              "rightValue": 80,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1344,
+        -656
+      ],
+      "id": "c9e63b4c-6c50-436c-a623-960ef1b5c55d",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Loop over input items and add a new field called 'myNewField' to the JSON of each one\n// Map through the items and parse the 'text' string into real JSON fields\nreturn $input.all().map(item => {\n  try {\n    const parsed = JSON.parse(item.json.text);\n    return {\n      json: parsed\n    };\n  } catch (e) {\n    // If an item isn't valid JSON, we skip it or return the original\n    return item;\n  }\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        -656
+      ],
+      "id": "3bd52f7d-eb54-4ab8-a19b-1b85daab1ab0",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "chatId": "1138101340",
+        "text": "=🚨 *Job Analysis Complete*  👨‍💻 *Role:* {{ $json.role }} 📊 *Match:*  {{ $json.match_percentage }} 📝 *Reasoning:* {{ $json.reasoning }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1568,
+        -656
+      ],
+      "id": "b2ec76f5-0c70-4cc3-8626-b42a5c142a7f",
+      "name": "Send a text message",
+      "webhookId": "41632208-310e-4de4-9bb7-15fef366ec12",
+      "credentials": {
+        "telegramApi": {
+          "id": "Yhjg3yeOrCahXaGc",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "dataPropertyName": "html",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "job_title",
+              "cssSelector": "a.responsive-title",
+              "returnArray": true
+            },
+            {
+              "key": "apply_url",
+              "cssSelector": "a.responsive-title",
+              "returnValue": "attribute",
+              "attribute": "href",
+              "returnArray": true
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        256,
+        -944
+      ],
+      "id": "d4da1481-14d4-4740-96f8-3e4b29590c0f",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "apply_url, job_title",
+        "include": "allOtherFields",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [
+        544,
+        -944
+      ],
+      "id": "280e0e7c-4883-4372-9459-9492eb66bf9a",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.apply_url }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        832,
+        -944
+      ],
+      "id": "98de8281-7306-4803-b624-f597b5ab05e9",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "operation": "extractHtmlContent",
+        "extractionValues": {
+          "values": [
+            {
+              "key": "job_description_text",
+              "cssSelector": "body"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        1120,
+        -944
+      ],
+      "id": "610ce75a-e209-4eea-8f1f-647583cf9ff1",
+      "name": "HTML1"
+    },
+    {
+      "parameters": {
+        "batchSize": 3,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1344,
+        -944
+      ],
+      "id": "27625b28-83c5-4269-b2b4-56ab64c0f3de",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.noOp",
+      "name": "Replace Me",
+      "typeVersion": 1,
+      "position": [
+        1632,
+        -864
+      ],
+      "id": "17e20dc1-48e8-4a3a-a63b-80b2211bfdb5"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        752,
+        -336
+      ],
+      "id": "95a788d6-3861-4669-aa23-d814d93001c5",
+      "name": "Groq Chat Model2",
+      "credentials": {
+        "groqApi": {
+          "id": "CapSWZKNmrf2N7US",
+          "name": "Groq account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        []
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Get many messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get many messages": {
+      "main": [
+        [
+          {
+            "node": "Get a message",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Basic LLM Chain1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "HTML1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Replace Me",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Basic LLM Chain",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Replace Me": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Basic LLM Chain",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "192f7dc9-974c-4cd6-a4a1-52c4d6b45747",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "52ea5a085ad9b610cc381ceb05bd0042e60e666249d3e992b24f03e3cebb27f9"
+  },
+  "id": "b3vbJqV6hXqbdApbcXKHd",
+  "tags": []
+}
